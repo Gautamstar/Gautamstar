@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&duration=3000&pause=1000&color=7AA2F7&center=true&vCenter=true&width=650&lines=Hi%2C+I'm+Gautam+Singh;Software+Engineer;Backend%2C+data%2C+and+ML+systems;I+ship+things+people+use" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&duration=3000&pause=1000&color=7AA2F7&center=true&vCenter=true&width=650&lines=Hi%2C+I'm+Gautam+Singh;Software+Engineer;Backend%2C+Machine+Learning+%26+Cloud" alt="Typing SVG" />
 
 <p>
   <a href="https://gautamstar.github.io/portfolio/"><img src="https://img.shields.io/badge/Portfolio-7AA2F7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
@@ -18,16 +18,17 @@
 
 ```python
 class Gautam:
-    role      = "Software Engineer: backend, data, and ML systems"
+    role      = "Software Engineer"
     location  = "Guelph, Ontario, Canada"
-    education = "Bachelor of Computer Science (Honours), Conestoga College, 2025"
-    focus     = ["backend APIs", "applied ML", "data pipelines"]
-    open_to   = "Junior / new grad SWE and ML engineering roles, Canada, US, or remote"
+    education = "Bachelor of Computer Science (Honours), Conestoga College"
+    focus     = ["backend systems", "machine learning", "cloud infrastructure"]
+    open_to   = "Software engineering roles in backend, machine learning and data engineering"
 ```
 
-- I build backend services and ML systems and run them in production: three of my apps are live, one on its own domain with a public API and an MCP server on npm.
-- I care about measured results: profiling a slow path, writing the test that pins the number, and shipping the fix behind CI.
-- Currently an **ML intern at Sphere Global**, building a synthetic training-data pipeline and computer-vision tooling for automated vehicle damage detection.
+- Software engineer who builds backend services, machine learning tools and the cloud infrastructure they run on, and ships them to real users.
+- Currently a **Machine Learning Intern at Sphere Global**, building internal data and machine learning tooling for the team.
+- Won **1st place in Track 2 at K-Dub Hacks 2026** with Origin Vault, a trade-compliance app my team of three built in 48 hours.
+- Recent work: FitFileSize (live web app, API, MCP server and Chrome extension), Cairn (serverless Rust analytics on AWS), Distill (local vision-model document extraction) and Context Lens (a Claude Code plugin).
 - Off keyboard: rugby, and the Tour de Guelph 75K every year.
 
 ---
@@ -37,6 +38,7 @@ class Gautam:
 **Languages**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
@@ -77,12 +79,14 @@ class Gautam:
 
 | Project | What it does | Stack |
 | :--- | :--- | :--- |
-| **[FitFileSize](https://fitfilesize.com)** <br> Live | Compresses PDFs and images (7 formats, including iPhone HEIC) to fit an upload limit or a form's exact rules, with a web app, public API, and an MCP server on npm. Async pipeline of FastAPI, Redis/RQ workers, and Server-Sent Events, self-hosted in Docker behind a Cloudflare Tunnel with deploy-on-merge. A guided search halved renders per job and took a 5 MB photo from 9.2 s to 4.2 s with byte-identical output, behind ~350 tests across three CI jobs. <br> *[Code](https://github.com/Gautamstar/fitfilesize)* | `Python` `FastAPI` `Redis` `React` `TypeScript` `Docker` `MCP` |
-| **[Distill](https://github.com/Gautamstar/distill)** <br> Applied ML | Reads invoices and receipts into typed JSON with a local vision-language model (Qwen2.5-VL). Per-field confidence from self-consistency sampling routes untrusted fields to a human, lifting delivered accuracy from 80% to 97%. 175 tests and a CI gate that fails the build when a published metric moves. | <br> *[Code](https://github.com/Gautamstar/distill)* | `PyTorch` `Qwen2.5-VL` `Pydantic` `FastAPI` `Docker` |
-| **[Cairn](https://d1fspum1n48e1s.cloudfront.net/)** <br> Live | Privacy-first web analytics: a Rust ingest path on ARM64 AWS Lambda with no cookies and no stored IPs. Visitor IDs are a keyed BLAKE3 hash under a daily-rotating salt. One DynamoDB write per event, 5.1 ms warm and 184 ms cold, 41 Terraform-managed resources tracking three live sites at zero steady-state cost. <br> *[Code](https://github.com/Gautamstar/cairn)* | `Rust` `AWS Lambda` `DynamoDB` `CloudFront` `Terraform` |
-| **[The Almanac](https://github.com/NolanMM/Capstones_Stock_Prediction)** <br> Team capstone | Market-data pipeline on Databricks + ADF feeding an LSTM forecaster, served via Django REST to web and Flutter clients. Redesigned the storage layer for ~35% faster loads. | `Databricks` `PySpark` `Azure SQL` `PyTorch` `Django` `Flutter` |
-| **[Financial Document Q&A](https://github.com/Gautamstar/rag-financial-qa)** <br> RAG | Hybrid BM25 + FAISS retrieval with reciprocal rank fusion over SEC 10-K filings, token streaming, RAGAS evaluated. | `LangChain` `FAISS` `FastAPI` `Docker` |
-| **[EDA Web Service](https://eda-proj.vercel.app)** <br> Live | Upload a CSV, get type inference, quality flags, and per column charts. Bundle trimmed 5.1 MB to 1.8 MB. | `FastAPI` `React` `Supabase` `Plotly` |
+| **[FitFileSize](https://fitfilesize.com)** <br> Live | Compress a PDF or image to fit under a target file size, available as a web app, REST API, MCP server and Chrome extension across 7 formats. Predictive quality estimation sped up the image pipeline 54% (a 5 MB photo went from 9.2 s to 4.2 s), and speculative background compression cut the wait after clicking Compress from 3.9 s to 0.3 s. FastAPI and two Redis/RQ workers run in Docker Compose on a VPS behind a Cloudflare Tunnel. <br> *[Code](https://github.com/Gautamstar/fitfilesize)* · *[Chrome extension](https://chromewebstore.google.com/detail/fitfilesize-resize-photo/eggaonpddehbhjcmckfkgfalnhbkoppi)* | `FastAPI` `Redis` `React` `TypeScript` `Docker` `MCP` |
+| **[Cairn](https://d1fspum1n48e1s.cloudfront.net/)** <br> Live | Privacy-first web analytics: a Rust ingest path on AWS Lambda that records pageviews, referrers, and device breakdowns with no cookies and no consent banner. Visitor IDs are a keyed BLAKE3 hash under a salt that rotates daily, so the same person is unrecognizable tomorrow by construction, and no IP address is ever stored. One DynamoDB write per event, 5.1 ms warm, 41 Terraform-managed resources tracking three live sites at zero steady-state cost. <br> *[Code](https://github.com/Gautamstar/cairn)* | `Rust` `AWS Lambda` `DynamoDB` `CloudFront` `Terraform` |
+| **[Distill](https://github.com/Gautamstar/distill)** | Invoice and receipt extraction around a locally hosted Qwen2.5-VL vision model, raising field accuracy from 80% to 97% and routing low-confidence fields to manual review. 175 pytest tests and a CI check that fails the build if benchmark accuracy drops. Runs on one local GPU at $0 per document. | `Python` `PyTorch` `FastAPI` `Pydantic` `Docker` |
+| **[Context Lens](https://github.com/Gautamstar/context-lens)** <br> Claude Code plugin | Shows context-window usage and where the tokens go. An ablation mode replays the last request without each large context block to show which ones change the output, with a cost estimate to confirm before any paid model call. | `TypeScript` `React` |
+| **[Origin Vault](https://github.com/lokomurdok89/HackthonSpurs)** <br> K-Dub Hacks 2026, 1st place | Trade-compliance app built in 48 hours with a team of three. It reads invoices and certificates with OCR, flags duplicate payments, recoverable surtaxes and expiring certificates, and holds buyer links until every origin claim is approved. I built the React and TypeScript frontend. | `React` `TypeScript` `.NET` `PostgreSQL` `OCR` |
+| **[The Almanac](https://github.com/NolanMM/Capstones_Stock_Prediction)** <br> Team capstone | Three tier medallion pipeline on Databricks + ADF. LSTM forecasts next day price from 11,213 sliding windows. Served via Django REST to a web and Flutter client. <br> *[Project site](https://github.com/Gautamstar/almanac-predictor)* | `Databricks` `PySpark` `Azure SQL` `PyTorch` `Django` `Flutter` |
+| **[Financial Document Q&A](https://github.com/Gautamstar/rag-financial-qa)** <br> RAG | Hybrid BM25 + FAISS retrieval with reciprocal rank fusion over SEC 10-K filings. Token streaming, company filters, RAGAS evaluated. | `LangChain` `FAISS` `FastAPI` `Docker` |
+| **[EDA Web Service](https://eda-proj.vercel.app)** <br> Live | Upload a CSV, get semantic type inference, quality flags, and per column charts. Bundle trimmed 5.1 MB to 1.8 MB. | `FastAPI` `React` `Supabase` `Plotly` |
 
 ---
 
@@ -107,6 +111,6 @@ class Gautam:
 
 <div align="center">
 
-<sub>Open to junior software and ML engineering roles. Reach me at <a href="mailto:gautamsingh2189@gmail.com">gautamsingh2189@gmail.com</a>.</sub>
+<sub>Open to software engineering roles in backend, machine learning and data engineering. Reach me at <a href="mailto:gautamsingh2189@gmail.com">gautamsingh2189@gmail.com</a>.</sub>
 
 </div>
